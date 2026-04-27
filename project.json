@@ -1,0 +1,26 @@
+{
+  "overview": "A mobile-style quick commerce shopping app similar to Blinkit. Features two roles — admin (manage products, categories, inventory) and public user (browse, search, cart, checkout). Mobile-first responsive web UI with Internet Identity login and persistent order history.",
+  "features": [
+    "Admin product & category management",
+    "Inventory tracking with stock levels",
+    "Public browse with category grid & search",
+    "Add to cart with quantity controls",
+    "Checkout with address entry & order confirmation",
+    "Order history per user",
+    "Two user roles: admin and public",
+    "Mobile-first bottom navigation",
+    "Internet Identity authentication"
+  ],
+  "category": "productivity",
+  "tags": [
+    "shopping",
+    "ecommerce",
+    "grocery",
+    "quick-commerce",
+    "mobile",
+    "admin",
+    "cart",
+    "checkout"
+  ],
+  "last_updated": "2026-04-27T11:00:39.924Z"
+}

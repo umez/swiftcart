@@ -1,0 +1,90 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserId = principal;
+type Timestamp = int;
+type ProductId = nat;
+type Product = 
+ record {
+   categoryId: CategoryId;
+   description: text;
+   id: ProductId;
+   imageUrl: text;
+   name: text;
+   price: nat;
+   stock: nat;
+ };
+type OrderStatus = 
+ variant {
+   confirmed;
+   placed;
+ };
+type OrderItem = 
+ record {
+   productId: ProductId;
+   productName: text;
+   quantity: nat;
+   unitPrice: nat;
+ };
+type OrderId = nat;
+type Order = 
+ record {
+   createdAt: Timestamp;
+   deliveryAddress: text;
+   id: OrderId;
+   items: vec OrderItem;
+   status: OrderStatus;
+   total: nat;
+   userId: UserId;
+ };
+type CategoryId = nat;
+type Category = 
+ record {
+   icon: text;
+   id: CategoryId;
+   name: text;
+ };
+type CartItem = 
+ record {
+   productId: ProductId;
+   quantity: nat;
+ };
+type Cart = 
+ record {
+   items: vec CartItem;
+   userId: UserId;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addToCart: (productId: ProductId, quantity: nat) -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  clearCart: () -> ();
+  confirmOrder: (id: OrderId) -> (bool);
+  createCategory: (name: text, icon: text) -> (Category);
+  createProduct: (name: text, description: text, price: nat, imageUrl: 
+   text, categoryId: CategoryId, stock: nat) -> (Product);
+  deleteCategory: (id: CategoryId) -> (bool);
+  deleteProduct: (id: ProductId) -> (bool);
+  getCallerUserRole: () -> (UserRole) query;
+  getCart: () -> (Cart) query;
+  getCategory: (id: CategoryId) -> (opt Category) query;
+  getOrder: (id: OrderId) -> (opt Order) query;
+  getProduct: (id: ProductId) -> (opt Product) query;
+  isCallerAdmin: () -> (bool) query;
+  listAllOrders: () -> (vec Order) query;
+  listCategories: () -> (vec Category) query;
+  listOrders: () -> (vec Order) query;
+  listProducts: () -> (vec Product) query;
+  listProductsByCategory: (categoryId: CategoryId) -> (vec Product) query;
+  placeOrder: (deliveryAddress: text) -> (Order);
+  removeFromCart: (productId: ProductId) -> ();
+  searchProducts: (searchTerm: text) -> (vec Product) query;
+  updateCartItem: (productId: ProductId, quantity: nat) -> ();
+  updateCategory: (id: CategoryId, name: text, icon: text) -> (bool);
+  updateProduct: (id: ProductId, name: text, description: text, price: 
+   nat, imageUrl: text, categoryId: CategoryId, stock: nat) -> (bool);
+  updateProductStock: (id: ProductId, newStock: nat) -> (bool);
+}
